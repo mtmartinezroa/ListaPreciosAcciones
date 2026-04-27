@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend App</title>
+    <!-- Importamos bootstrap 4.5.3 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
+    />
+    <!-- Agregamos la biblioteca chart.js que nos permite hacer gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- Creamos un contenedor para la visualización de nuestra aplicación
+    utilizamos los GRID de bootstrap para obtener un diseño responsivo  -->
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Columna izquierda para la tabla de nemos 
+        hacemos una tabla scrollable -->
+        <div class="col-md-4">
+          <div class="table-responsive" style="max-height: 100vh">
+            <div id="dataSymbols">
+              <!-- Mostramos la tabla de nemos generada en script.js  -->
+            </div>
+          </div>
+        </div>
+        <!-- Columna derecha para las tablas de "Precios" y "Gráfico" 
+        para la tabla de precios hacemos una tabla scrollable con altura maxima 300px -->
+        <div class="col-md-8">
+          <div class="table-responsive" style="max-height: 300px">
+            <table id="dataPrices" class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Tabla de Precios, presiona una fila de la tabla izquierda para mostrar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Mostramos la tabla de precios generada en script.js  -->
+              </tbody>
+            </table>
+          </div>
+
+        <!--Generamos el gráfico con altura restante a la página  -->
+          <div class="table-responsive" style="max-height: calc(100vh - 300px)">
+            <table class="table table-striped">
+              <canvas id="myChart">
+                <!-- Mostramos el gráfico generado en script.js usando chartjs  -->
+              </canvas>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Importamos jQuery, chartjs y nuestro script del frontend  -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="path/to/chartjs/dist/chart.umd.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
